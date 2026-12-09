@@ -1,0 +1,65 @@
+{
+  "overworld": {
+    "frame": [
+      24,
+      32
+    ],
+    "columns": 4,
+    "rows": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ]
+  },
+  "portraits": {
+    "frame": [
+      64,
+      64
+    ],
+    "columns": [
+      "normal",
+      "happy",
+      "blush",
+      "surprised",
+      "love",
+      "miss"
+    ]
+  },
+  "actions": {
+    "frame": [
+      24,
+      32
+    ],
+    "columns": [
+      "idle",
+      "breathe",
+      "run_left",
+      "run_right",
+      "sit",
+      "gift",
+      "camera",
+      "heart"
+    ]
+  },
+  "photo_filter": {
+    "avatar": [
+      64,
+      64
+    ],
+    "palette_colors": 40,
+    "dither": "Bayer 2x2"
+  },
+  "tile": {
+    "frame": [
+      16,
+      16
+    ],
+    "themes": [
+      "campus",
+      "station",
+      "coast",
+      "starlight"
+    ]
+  }
+}

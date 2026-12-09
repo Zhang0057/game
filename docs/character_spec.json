@@ -1,0 +1,114 @@
+{
+  "project": "致我们的 8 月 4 日 · 小涛与小杨的像素物语",
+  "version": 3,
+  "art_revision": "重绘圆润脸型、自然发束与圆角虹膜；小杨在第二版基础上进一步收窄并缩短脸部，侧分发际线下移，颈部同步收窄，行走图与六表情立绘保持一致。",
+  "source_policy": {
+    "originals_untouched": true,
+    "working_copies": "assets/source_photos/",
+    "runtime_policy": "程序化像素人物；真人照片仅生成低分辨率像素滤镜图",
+    "height_note": "现有照片没有两人同框，身高差为像素美术暂定值，待用户确认"
+  },
+  "characters": {
+    "xiaotao": {
+      "display_name": "小涛",
+      "role": "男主人公",
+      "sources": [
+        "assets/source_photos/xiaotao.png",
+        "assets/source_photos/xiaotao_full.png"
+      ],
+      "hair": {
+        "shape": "黑色蓬松短发，头顶轮廓饱满，自然碎刘海，近中分但发梢不规则垂落；两侧收短，鬓角清楚",
+        "main": "#24232B",
+        "highlight": "#46444F",
+        "shadow": "#14161F"
+      },
+      "skin": {
+        "main": "#E8B995",
+        "highlight": "#F6D3B2",
+        "shadow": "#C98F70",
+        "blush": "#D99182"
+      },
+      "face": {
+        "eyes": "偏长的深色眼睛，神态安静，像素化保留清晰黑色眼线与小高光",
+        "eyebrows": "深色平直眉，眉头自然",
+        "glasses": false,
+        "accessories": [],
+        "details": "无标志性发饰；不额外添加照片中无法确认的痣或饰品"
+      },
+      "outfits": {
+        "daily": {
+          "top": "黑色圆领内搭",
+          "outerwear": "浅灰棕长款翻领大衣，单粒深色扣",
+          "bottom": "黑色长裤",
+          "shoes": "深色鞋",
+          "palette": ["#8B8583", "#AAA19A", "#625E63", "#24242B"]
+        },
+        "campus": {
+          "top": "暖白衬衫与深靛蓝针织背心",
+          "accent": "低饱和酒红细领带",
+          "bottom": "深藏蓝长裤",
+          "shoes": "深棕学院鞋",
+          "identity_lock": "发型、发色、无眼镜及五官保持不变"
+        }
+      },
+      "body_ratio": {
+        "overworld_height_px": 31,
+        "relative_to_xiaoyang_px": 2,
+        "temperament": ["安静", "可靠", "克制温柔"]
+      }
+    },
+    "xiaoyang": {
+      "display_name": "小杨",
+      "role": "女主人公",
+      "sources": ["assets/source_photos/xiaoyang.png"],
+      "hair": {
+        "shape": "深色中长卷发，侧分、无明显齐刘海，前额露出；发丝自然垂至胸口，肩侧外轮廓带柔和波浪",
+        "main": "#38272D",
+        "highlight": "#68464B",
+        "shadow": "#221B24"
+      },
+      "skin": {
+        "main": "#F0C3A6",
+        "highlight": "#FAD9BD",
+        "shadow": "#D5987D",
+        "blush": "#E99B9A"
+      },
+      "face": {
+        "eyes": "圆润深色眼睛，保留明亮眼神高光",
+        "eyebrows": "柔和自然弧眉",
+        "glasses": false,
+        "accessories": [],
+        "details": "没有可见眼镜或发卡；碎花与白开衫是主要辨识度来源"
+      },
+      "outfits": {
+        "daily": {
+          "top": "黑色细碎花 V 领连衣裙",
+          "outerwear": "暖白色中袖针织开衫",
+          "bottom": "白色短袜",
+          "shoes": "黑色乐福鞋",
+          "palette": ["#F0E9DE", "#D8D0C8", "#292A38", "#B8B8C6"]
+        },
+        "campus": {
+          "top": "暖白衬衫与柔和灰粉领结",
+          "bottom": "雾蓝百褶裙",
+          "shoes": "白袜与黑色学院鞋",
+          "identity_lock": "侧分长卷发、发色、无眼镜及五官保持不变"
+        }
+      },
+      "body_ratio": {
+        "overworld_height_px": 29,
+        "relative_to_xiaotao_px": -2,
+        "temperament": ["明亮", "柔和", "灵动"]
+      }
+    }
+  },
+  "portrait_expressions": ["normal", "happy", "blush", "surprised", "love", "miss"],
+  "sprite_spec": {
+    "overworld_frame": [24, 32],
+    "portrait_frame": [64, 64],
+    "directions": ["down", "left", "right", "up"],
+    "walk_frames": 4,
+    "outline": "#2C2333",
+    "scaling": "nearest-neighbor"
+  }
+}

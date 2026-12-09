@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+assets/source_photos/
+preview/
+playwright-report/
+test-results/
+.tools/
+.cache/
+/*.jpg
+/*.jpeg
+/*.png
+/*.webp
+/*.heic

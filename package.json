@@ -1,0 +1,24 @@
+{
+  "name": "love-pixel-0804",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:mobile": "node scripts/dev-mobile.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "validate": "node scripts/validate-game.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "qa": "node scripts/qa-e2e.mjs",
+    "qa:subpath": "node scripts/qa-subpath.mjs",
+    "art": "python3 scripts/generate_art.py",
+    "icons": "python3 scripts/generate_pwa_icons.py"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "qrcode": "^1.5.4",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5"
+  }
+}

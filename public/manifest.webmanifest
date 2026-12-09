@@ -1,0 +1,16 @@
+{
+  "name": "致我们的 8 月 4 日 · 小涛与小杨的像素物语",
+  "short_name": "我们的08·04",
+  "description": "从校园、异地重逢到海滨与星空的恋爱像素物语",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2c2333",
+  "theme_color": "#2c2333",
+  "icons": [
+    { "src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
