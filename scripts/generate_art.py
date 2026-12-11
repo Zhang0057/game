@@ -768,7 +768,7 @@ def draw_open_eye(image, x, y, female, expression):
         image.set(x + 3, y + 3, C["gold"])
 
 
-def draw_portrait(character, expression):
+def draw_portrait(character, expression, outfit="daily"):
     female = character == "xiaoyang"
     image = Canvas(64, 64)
     shadow, skin, skin_hi = skin_colors(character)
@@ -806,17 +806,31 @@ def draw_portrait(character, expression):
     if female:
         image.poly([(7, 64), (9, 54), (19, 48), (28, 46), (37, 46), (47, 49), (55, 55), (58, 64)], C["soft_outline"])
         image.poly([(9, 64), (11, 55), (20, 50), (28, 48), (37, 48), (46, 51), (53, 56), (56, 64)], C["shirt"])
-        image.poly([(22, 48), (32, 55), (42, 48), (47, 64), (17, 64)], C["dress"])
-        image.line(20, 51, 17, 63, C["shirt_shadow"])
-        image.line(45, 52, 48, 63, C["shirt_shadow"])
-        for x, y in ((23, 57), (39, 56), (31, 61), (43, 62), (20, 62)):
-            image.set(x, y, C["floral"])
+        if outfit == "campus":
+            image.poly([(22, 49), (32, 55), (42, 49), (46, 64), (18, 64)], C["skirt"])
+            image.poly([(24, 48), (32, 53), (28, 56), (21, 51)], C["shirt_shadow"])
+            image.poly([(40, 48), (32, 53), (36, 56), (43, 51)], C["white"])
+            image.poly([(31, 53), (34, 53), (35, 58), (32, 60), (30, 58)], C["pink"])
+            image.line(24, 60, 22, 64, C["skirt_shadow"])
+            image.line(39, 59, 41, 64, C["skirt_shadow"])
+        else:
+            image.poly([(22, 48), (32, 55), (42, 48), (47, 64), (17, 64)], C["dress"])
+            image.line(20, 51, 17, 63, C["shirt_shadow"])
+            image.line(45, 52, 48, 63, C["shirt_shadow"])
+            for x, y in ((23, 57), (39, 56), (31, 61), (43, 62), (20, 62)):
+                image.set(x, y, C["floral"])
     else:
         image.poly([(5, 64), (8, 55), (19, 48), (28, 46), (37, 46), (47, 49), (56, 55), (59, 64)], C["soft_outline"])
-        image.poly([(8, 64), (10, 56), (20, 50), (28, 48), (37, 48), (46, 51), (54, 56), (57, 64)], C["coat"])
-        image.poly([(24, 48), (32, 53), (40, 48), (44, 64), (20, 64)], C["black_cloth"])
-        image.poly([(20, 50), (27, 48), (24, 57), (18, 54)], C["coat_hi"])
-        image.poly([(38, 48), (45, 51), (47, 55), (41, 57)], C["coat_shadow"])
+        outer = C["navy"] if outfit == "campus" else C["coat"]
+        image.poly([(8, 64), (10, 56), (20, 50), (28, 48), (37, 48), (46, 51), (54, 56), (57, 64)], outer)
+        image.poly([(24, 48), (32, 53), (40, 48), (44, 64), (20, 64)], C["shirt"] if outfit == "campus" else C["black_cloth"])
+        if outfit == "campus":
+            image.poly([(20, 50), (27, 48), (24, 57), (18, 54)], C["navy_shadow"])
+            image.poly([(38, 48), (45, 51), (47, 55), (41, 57)], C["navy_shadow"])
+            image.poly([(31, 53), (34, 53), (35, 62), (32, 64), (30, 62)], C["wine"])
+        else:
+            image.poly([(20, 50), (27, 48), (24, 57), (18, 54)], C["coat_hi"])
+            image.poly([(38, 48), (45, 51), (47, 55), (41, 57)], C["coat_shadow"])
 
     if female:
         image.ellipse(17, 30, 2, 4, C["soft_outline"])
@@ -993,7 +1007,10 @@ def make_tile(theme, index):
     palettes = {
         "campus": ("#91AF7D", "#A9C18B", "#D9B89C", "#B6675F"),
         "station": ("#C8A47F", "#E1C39B", "#7A6670", "#D88365"),
-        "coast": ("#78B7BD", "#A6D4CA", "#E6C99F", "#B98869"),
+        "qingdao": ("#78B7BD", "#A6D4CA", "#E6C99F", "#B98869"),
+        "beijing": ("#A8564F", "#C47462", "#C6B29C", "#7D4347"),
+        "tianjin": ("#637D9C", "#8CA6B4", "#C2A297", "#4B537B"),
+        "xian": ("#73757A", "#969187", "#BA8C65", "#42465C"),
         "starlight": ("#303B5B", "#414C6D", "#71647A", "#E5B875"),
     }
     base, light, accent, dark = palettes[theme]
@@ -1044,8 +1061,8 @@ def make_tile(theme, index):
 
 
 def make_tiles():
-    preview = Canvas(600, 680, "#2C2333")
-    for row, theme in enumerate(("campus", "station", "coast", "starlight")):
+    preview = Canvas(600, 1180, "#2C2333")
+    for row, theme in enumerate(("campus", "beijing", "tianjin", "qingdao", "xian", "station", "starlight")):
         sheet = Canvas(128, 32)
         for index in range(16):
             tile = make_tile(theme, index)
@@ -1057,7 +1074,7 @@ def make_tiles():
 
 
 def character_preview():
-    preview = Canvas(1664, 1320, "#2C2333")
+    preview = Canvas(1664, 1936, "#2C2333")
     draw_text(preview, "08.04 CHARACTER ART REVIEW", 32, 22, C["cream"], 3)
     draw_text(preview, "4 DIRECTIONS X 4 FRAMES / CAMPUS + DAILY", 32, 52, "#CDB9B4", 2)
     blocks = (("xiaotao", "campus"), ("xiaotao", "daily"), ("xiaoyang", "campus"), ("xiaoyang", "daily"))
@@ -1071,14 +1088,14 @@ def character_preview():
                 preview.paste(sprite, x + frame * 96, 106 + row * 128, 4)
     draw_text(preview, "64 X 64 PORTRAITS / SIX EXPRESSIONS", 32, 644, C["cream"], 3)
     expressions = ("normal", "happy", "blush", "surprised", "love", "miss")
-    for row, character in enumerate(("xiaotao", "xiaoyang")):
+    for row, (character, outfit) in enumerate((("xiaotao", "daily"), ("xiaoyang", "daily"), ("xiaotao", "campus"), ("xiaoyang", "campus"))):
         y = 692 + row * 306
-        draw_text(preview, character, 32, y, C["gold"], 2)
+        draw_text(preview, f"{character} {outfit}", 32, y, C["gold"], 2)
         for column, expression in enumerate(expressions):
             x = 32 + column * 256
             draw_text(preview, expression, x, y + 22, "#CDB9B4", 1)
             preview.checker(x, y + 36, 256, 256, 8)
-            preview.paste(draw_portrait(character, expression), x, y + 36, 4)
+            preview.paste(draw_portrait(character, expression, outfit), x, y + 36, 4)
     preview.save(PREVIEW / "characters_preview.png")
 
 
@@ -1088,6 +1105,10 @@ def main():
         for index, expression in enumerate(("normal", "happy", "blush", "surprised", "love", "miss")):
             sheet.paste(draw_portrait(character, expression), index * 64, 0)
         sheet.save(OUT / f"{character}_portraits.png")
+        campus_sheet = Canvas(384, 64)
+        for index, expression in enumerate(("normal", "happy", "blush", "surprised", "love", "miss")):
+            campus_sheet.paste(draw_portrait(character, expression, "campus"), index * 64, 0)
+        campus_sheet.save(OUT / f"{character}_campus_portraits.png")
         for outfit in ("campus", "daily"):
             sheet = Canvas(96, 128)
             for row, direction in enumerate(("down", "left", "right", "up")):
@@ -1104,7 +1125,7 @@ def main():
         "portraits": {"frame": [64, 64], "columns": ["normal", "happy", "blush", "surprised", "love", "miss"]},
         "actions": {"frame": [24, 32], "columns": ["idle", "breathe", "run_left", "run_right", "sit", "gift", "camera", "heart"]},
         "photo_filter": {"avatar": [64, 64], "palette_colors": 40, "dither": "Bayer 2x2"},
-        "tile": {"frame": [16, 16], "themes": ["campus", "station", "coast", "starlight"]},
+        "tile": {"frame": [16, 16], "themes": ["campus", "beijing", "tianjin", "qingdao", "xian", "station", "starlight"]},
     }
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated character art, photo filters, and tile atlases in {OUT}")

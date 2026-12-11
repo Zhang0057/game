@@ -57,8 +57,11 @@
     ],
     "themes": [
       "campus",
+      "beijing",
+      "tianjin",
+      "qingdao",
+      "xian",
       "station",
-      "coast",
       "starlight"
     ]
   }
